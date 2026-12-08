@@ -1,0 +1,55 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <!-- Visual Studio 2022 and the .NET 9 CLI use MSBuild 17. -->
+    <TargetFramework Condition="$([MSBuild]::VersionLessThan('$(MSBuildVersion)', '18.0'))">net9.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <LangVersion>latest</LangVersion>
+    <DefaultItemExcludes>$(DefaultItemExcludes);ClientApp/**</DefaultItemExcludes>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+  </ItemGroup>
+
+  <!--
+    Keep the complete portfolio structure visible and easy to navigate in
+    Visual Studio 2022 Solution Explorer, including code, views, assets, and data.
+  -->
+  <ItemGroup>
+    <Compile Update="Controllers\HomeController.cs" />
+    <Compile Update="Controllers\ResumeController.cs" />
+    <Compile Update="Models\ErrorViewModel.cs" />
+    <Compile Update="Models\PortfolioProfile.cs" />
+    <Compile Update="Models\ResumeEditViewModel.cs" />
+    <Compile Update="Services\PortfolioRepository.cs" />
+    <Content Update="Views\_ViewImports.cshtml" />
+    <Content Update="Views\_ViewStart.cshtml" />
+    <Content Update="wwwroot\css\site.css" CopyToPublishDirectory="PreserveNewest" />
+    <Content Update="wwwroot\js\site.js" CopyToPublishDirectory="PreserveNewest" />
+    <Content Update="Views\Home\Index.cshtml" />
+    <Content Update="Views\Home\Privacy.cshtml" />
+    <Content Update="Views\Shared\Error.cshtml" />
+    <Content Update="Views\Shared\_Layout.cshtml" />
+    <Content Update="Views\Shared\_ValidationScriptsPartial.cshtml" />
+    <Content Update="Views\Resume\Edit.cshtml" />
+    <Content Update="appsettings.json" />
+    <Content Update="appsettings.Development.json" />
+    <Content Update="App_Data\portfolio.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Update="Dockerfile" />
+  </ItemGroup>
+
+  <!--
+    Visual Studio can sometimes write a StartupObject value and then pass /main
+    to the C# compiler. This MVC project should let the SDK find Program.Main
+    automatically, so this target clears StartupObject immediately before compile.
+  -->
+  <Target Name="ClearStartupObjectBeforeCompile" BeforeTargets="CoreCompile">
+    <PropertyGroup>
+      <StartupObject></StartupObject>
+      <OutputType>Exe</OutputType>
+    </PropertyGroup>
+  </Target>
+
+</Project>

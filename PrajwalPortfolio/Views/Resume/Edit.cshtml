@@ -1,0 +1,65 @@
+@model PrajwalPortfolio.Models.ResumeEditViewModel
+@{ ViewData["Title"] = "Edit résumé — Prajwal S"; }
+
+<section class="studio-head shell">
+    <div><a class="studio-back" asp-controller="Home" asp-action="Index">← Back to portfolio</a><h1>Edit <em>résumé</em></h1><p>Save your profile edits or download a PDF tailored to a particular role.</p></div>
+    <div class="studio-status"><i></i><span>Local data</span><strong>Ready to edit</strong></div>
+</section>
+
+<div class="studio shell">
+    <aside class="studio-nav" aria-label="Editor sections">
+        <p>Editor sections</p>
+        <a href="#tailor-edit">Tailor to a job</a>
+        <a href="#profile" class="active"><span>01</span> Profile</a><a href="#skills-edit"><span>02</span> Skills</a><a href="#experience-edit"><span>03</span> Experience</a><a href="#projects-edit"><span>04</span> Projects</a><a href="#education-edit"><span>05</span> Education</a>
+        <div class="format-help"><strong>Formatting guide</strong><p><b>Lists:</b> one item per line</p><p><b>Skills:</b> comma separated</p><p><b>Structured rows:</b> use | between fields</p></div>
+    </aside>
+
+    <form asp-action="Edit" method="post" class="studio-form" id="portfolio-form">
+        @Html.AntiForgeryToken()
+        <div asp-validation-summary="All" class="studio-alert error"></div>
+        @if (!string.IsNullOrWhiteSpace(Model.StatusMessage)) { <div class="studio-alert success" role="status"><span>✓</span><div><strong>Changes saved</strong><p>@Model.StatusMessage</p></div><a asp-controller="Home" asp-action="Index">View portfolio ↗</a></div> }
+        @if (!string.IsNullOrWhiteSpace(Model.ErrorMessage)) { <div class="studio-alert error" role="alert">@Model.ErrorMessage</div> }
+
+        <section class="editor-card" id="tailor-edit">
+            <header><div><h2>Tailor to a job</h2><p>Paste a job description to prioritize matching skills, responsibilities, and projects from the fields below.</p></div></header>
+            <div class="editor-fields">
+                <div>
+                    <label asp-for="JobDescription"></label>
+                    <textarea asp-for="JobDescription" rows="8" maxlength="12000" aria-describedby="tailor-help" placeholder="Paste the role and requirements here"></textarea>
+                    <span asp-validation-for="JobDescription" role="alert"></span>
+                    <small id="tailor-help">The PDF uses your current edits. Use Save all changes to update your portfolio separately.</small>
+                </div>
+                <div class="tailor-actions"><button type="submit" asp-action="TailoredPdf">Download tailored PDF ↓</button><a asp-action="Pdf">Download standard PDF ↓</a></div>
+            </div>
+        </section>
+
+        <section class="editor-card" id="profile"><header><span>01</span><div><h2>Personal profile</h2><p>Your identity, contact information, and professional summary.</p></div></header><div class="editor-fields two">
+            <div><label asp-for="Name"></label><input asp-for="Name" /><span asp-validation-for="Name"></span></div><div><label asp-for="Title"></label><input asp-for="Title" /></div>
+            <div><label asp-for="Location"></label><input asp-for="Location" /></div><div><label asp-for="Phone"></label><input asp-for="Phone" /></div>
+            <div><label asp-for="Email"></label><input asp-for="Email" type="email" /></div><div><label asp-for="GitHub"></label><input asp-for="GitHub" type="url" /></div>
+            <div class="full"><label asp-for="LinkedIn"></label><input asp-for="LinkedIn" type="url" /></div><div class="full"><label asp-for="Introduction"></label><textarea asp-for="Introduction" rows="6"></textarea><small>Write a concise professional summary that explains your experience and value.</small></div>
+        </div></section>
+
+        <section class="editor-card" id="skills-edit"><header><span>02</span><div><h2>Skills &amp; highlights</h2><p>Show recruiters what you do best.</p></div></header><div class="editor-fields">
+            <div><label asp-for="HighlightsText"></label><textarea asp-for="HighlightsText" rows="7"></textarea><small>One highlight per line</small></div>
+            <div class="editor-fields two nested"><div><label asp-for="ProgrammingSkillsText"></label><textarea asp-for="ProgrammingSkillsText" rows="5"></textarea></div><div><label asp-for="ToolsText"></label><textarea asp-for="ToolsText" rows="5"></textarea></div><div class="full"><label asp-for="OtherSkillsText"></label><textarea asp-for="OtherSkillsText" rows="4"></textarea></div></div>
+        </div></section>
+
+        <section class="editor-card" id="experience-edit"><header><span>03</span><div><h2>Professional experience</h2><p>One job per line using the format shown below.</p></div></header><div class="editor-fields"><div><label asp-for="ExperienceText"></label><textarea asp-for="ExperienceText" rows="12" class="code-field"></textarea><small>Role | Company | Location | Period | Responsibility 1; Responsibility 2</small></div></div></section>
+
+        <section class="editor-card" id="projects-edit"><header><span>04</span><div><h2>Selected projects</h2><p>Keep your strongest and most relevant work here.</p></div></header><div class="editor-fields">
+            <div><label asp-for="FeaturedProjectDescription"></label><textarea asp-for="FeaturedProjectDescription" rows="7"></textarea><small>This remains the large featured project on your portfolio.</small></div>
+            <div><label asp-for="OtherProjectsText"></label><textarea asp-for="OtherProjectsText" rows="12" class="code-field"></textarea><small>Project name | Technologies | Description</small></div>
+        </div></section>
+
+        <section class="editor-card" id="education-edit"><header><span>05</span><div><h2>Education &amp; extras</h2><p>Qualifications, courses, languages, and achievements.</p></div></header><div class="editor-fields">
+            <div><label asp-for="EducationText"></label><textarea asp-for="EducationText" rows="7" class="code-field"></textarea><small>Course | Institute | Result | Completed date</small></div>
+            <div class="editor-fields two nested"><div><label asp-for="CertificationsText"></label><textarea asp-for="CertificationsText" rows="4"></textarea></div><div><label asp-for="LanguagesText"></label><textarea asp-for="LanguagesText" rows="4"></textarea></div></div>
+            <div><label asp-for="AchievementsText"></label><textarea asp-for="AchievementsText" rows="7"></textarea><small>One achievement per line</small></div>
+        </div></section>
+
+        <div class="save-bar"><div><i></i><span id="save-state">No unsaved changes</span></div><a asp-controller="Home" asp-action="Index">Cancel</a><button type="submit">Save all changes <span>→</span></button></div>
+    </form>
+</div>
+
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

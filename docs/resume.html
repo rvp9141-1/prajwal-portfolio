@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Resume for Prajwal S, .NET Developer.">
+  <title>Prajwal S Resume</title>
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body class="resume-page">
+  <header class="site-header no-print">
+    <div class="container nav-shell">
+      <a class="brand" href="index.html">Prajwal S</a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html">Portfolio</a>
+        <a href="edit.html">Edit Resume</a>
+        <a class="print-link" href="assets/Prajwal_S_ATS_Resume.pdf" download>Download PDF</a><button class="print-link" type="button" onclick="window.print()">Print / Save PDF</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="resume-canvas">
+    <article class="ats-resume" id="atsResume"></article>
+  </main>
+
+  <script>
+    const defaults = {
+      name: "Prajwal S",
+      title: ".NET Developer | C# | WPF | MVVM | ASP.NET MVC | Simulator Software",
+      email: "prajwalhar2@gmail.com",
+      phone: "+91 9108056135",
+      portfolio: "https://sweet-haupia-578ced.netlify.app/",
+      linkedin: "https://www.linkedin.com/in/prajwal-s-672b11206",
+      github: "https://github.com/Prajwal-S02",
+      summary: ".NET Developer with 2 years of experience working on C#, WPF/MVVM, ASP.NET MVC, SQL Server, ADO.NET, and REST API applications. At BEL, contributed to defense simulator and railway safety software by developing operator screens for sensor data, alarms, equipment status, propulsion parameters, and signal information. Comfortable with debugging, data validation, hardware communication inputs, testing, and production support.",
+      skills: `.NET/Desktop: C#, .NET Framework, .NET Core, WPF, MVVM, ADO.NET, LINQ
+Database/API: SQL Server, SQL, stored procedures, REST API integration, JSON, XML, Postman, data validation
+Frontend: HTML5, CSS3, JavaScript, Bootstrap, responsive portfolio UI
+Simulation: Simulator applications, HMI/operator interfaces, real-time monitoring, data acquisition, hardware-software integration
+Tools/Practices: Visual Studio 2019/2022, SQL Server Management Studio, Git, GitHub, debugging, testing, Agile, production support`,
+      experience: `Software Developer | D&G Info Services, Bengaluru | April 2025 - Present
+- Deployed at Bharat Electronics Limited, contributing to Locomotive Kavach, IPMS Submarine, and Steering Console systems.
+- Developed C# WPF/MVVM modules for defense simulator and railway monitoring systems, including alarms, equipment health, sensor values, signal status, and control-room visualization.
+- Integrated SQL Server data, REST-style service flows, ADO.NET logic, and hardware communication inputs.
+- Built operator-focused UI screens for propulsion parameters, equipment status, system health, and alarm visualization.
+- Debugged production issues by validating database records, application flows, edge cases, and real-time data behavior.
+- Coordinated with senior engineers to improve dashboard reliability, screen usability, and data synchronization.
+
+Junior Software Engineer | Sigmoss System Private Limited, Bengaluru | Aug 2024 - April 2025
+- Enhanced Agave POS modules using .NET C#, SQL Server, ADO.NET, API integration, and Visual Studio.
+- Documented repeatable troubleshooting and SQL data-validation steps for recurring support issues.
+- Resolved client issues by analyzing logs, debugging code, validating database records, and testing fixes before deployment.
+- Maintained billing, order, modifier, and integration modules for smoother client operations and user experience.`,
+      achievements: `Supported production POS issues through structured debugging, SQL data validation, and regression testing.
+Delivered real-time WPF monitoring screens for BEL defense and railway safety workflows.
+Created an AI/ML phishing URL detection project with feature extraction, model comparison, and performance evaluation.
+Completed Java Full Stack Development and Data Analytics training while building job-ready .NET, SQL, API, and analytics skills.`,
+      projects: `IPMS Submarine & Steering Console | C#, WPF, MVVM, SQL Server, Simulator Software, Data Acquisition
+- Developed WPF/MVVM operator interfaces for IPMS Submarine and Steering Console modules, presenting real-time sensor values, propulsion parameters, alarms, equipment status, and system health.
+- Worked on hardware data acquisition screens, operator UI flows, backend synchronization, error handling, and reliable control interfaces.
+
+Locomotive Kavach System | WPF, .NET C#, SQL Server
+- Built railway safety dashboards for live locomotive status, signal tracking, and data synchronization.
+- Supported collision avoidance alert visualization, status monitoring, and control-system communication screens.
+
+CRM System | ASP.NET MVC, C#, REST APIs, SQL Server, Bootstrap
+- Designed modules for contact management, lead tracking, sales workflow, communication logs, API exchange, and role-based access.
+
+Modifier Mapping Tool | WPF, .NET C#, SQL Server
+- Built dynamic dropdown filtering, SQL synchronization, real-time updates, and data validation to reduce manual entry issues.
+
+Phishing URL Detection | Python, Machine Learning, AI/ML
+- Created an ML classifier using feature extraction, model comparison, precision, recall, and confusion-matrix analysis.`,
+      education: `Bachelor of Engineering in Computer Science
+Don Bosco Institute of Technology, Bengaluru
+7.7 CGPA | July 2024
+
+Courses: Java Full Stack Development, Data Analytics, ASP.NET MVC and C# Application Development, SQL Server Database Development, Python for Machine Learning, Prompt Engineering and Generative AI Fundamentals, REST API Integration
+Languages: English, Kannada, Telugu, Hindi`
+    };
+
+    function escapeHtml(value) {
+      return (value || "").replace(/[&<>"']/g, (char) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        "\"": "&quot;",
+        "'": "&#039;"
+      }[char]));
+    }
+
+    function lineBlocks(value) {
+      return escapeHtml(value).split("\n").map((line) => line.trim()).filter(Boolean).map((line) => {
+        if (line.startsWith("- ")) return `<li>${line.slice(2)}</li>`;
+        if (line.includes(" | ")) return `<p class="resume-role">${line}</p>`;
+        return `<p>${line}</p>`;
+      }).join("");
+    }
+
+    function section(title, body) {
+      return `<section><h2>${title}</h2><div>${lineBlocks(body)}</div></section>`;
+    }
+
+    const saved = JSON.parse(localStorage.getItem("prajwal-resume-editor") || "{}");
+    const data = { ...defaults, ...saved };
+    const achievements = data.achievements || defaults.achievements;
+
+    document.getElementById("atsResume").innerHTML = `
+      <header class="ats-header">
+        <h1>${escapeHtml(data.name)}</h1>
+        <p>${escapeHtml(data.title)}</p>
+        <div>${escapeHtml(data.email)} | ${escapeHtml(data.phone)}</div>
+        <div>Portfolio: ${escapeHtml(data.portfolio || defaults.portfolio)} | LinkedIn: ${escapeHtml(data.linkedin)} | GitHub: ${escapeHtml(data.github)}</div>
+      </header>
+      ${section("Professional Summary", data.summary)}
+      ${section("Technical Skills", data.skills)}
+      ${section("Professional Experience", data.experience)}
+      ${section("Key Achievements", achievements)}
+      ${section("Projects", data.projects)}
+      ${section("Education, Courses and Languages", data.education)}
+    `;
+  </script>
+</body>
+</html>
+
+
+
+

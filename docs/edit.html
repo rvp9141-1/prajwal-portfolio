@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Edit Prajwal S resume details and preview resume content.">
+  <title>Prajwal S Resume Editor</title>
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-shell">
+      <a class="brand" href="index.html">Prajwal S</a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html#work">Work</a>
+        <a href="index.html#skills">Skills</a>
+        <a href="index.html#experience">Experience</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container editor-page">
+    <section class="section-heading">
+      <p class="eyebrow">Resume editor</p>
+      <h1>Edit resume details</h1>
+      <p class="editor-note">Update the form, preview the resume, then open the formatted resume page to save a clean PDF.</p>
+    </section>
+
+    <section class="resume-editor-grid">
+      <form class="resume-form" id="resumeForm">
+        <div class="form-row"><label for="name">Name</label><input id="name" name="name" value="Prajwal S"></div>
+        <div class="form-row"><label for="title">Title</label><input id="title" name="title" value=".NET Developer | C# | WPF | ASP.NET MVC | SQL Server | REST APIs | AI/ML"></div>
+        <div class="form-grid">
+          <div class="form-row"><label for="email">Email</label><input id="email" name="email" value="prajwalhar2@gmail.com"></div>
+          <div class="form-row"><label for="phone">Phone</label><input id="phone" name="phone" value="+91 9108056135"></div>
+        </div>
+        <div class="form-grid">
+          <div class="form-row"><label for="linkedin">LinkedIn</label><input id="linkedin" name="linkedin" value="https://www.linkedin.com/in/prajwal-s-672b11206"></div>
+          <div class="form-row"><label for="github">GitHub</label><input id="github" name="github" value="https://github.com/Prajwal-S02"></div>
+        </div>
+        <div class="form-row">
+          <label for="summary">Professional Summary</label>
+          <textarea id="summary" name="summary" rows="5">.NET Developer with nearly 2 years of experience building C#, WPF, ASP.NET MVC, SQL Server, REST API, and ADO.NET applications for defense, railway safety, POS, and CRM workflows. Experienced in real-time monitoring dashboards, debugging, database-driven UI, API integration, hardware communication screens, responsive web pages, client support, production issue analysis, and practical AI/ML features using Python, machine learning, prompt engineering, and data analytics.</textarea>
+        </div>
+        <div class="form-row">
+          <label for="skills">Technical Skills</label>
+          <textarea id="skills" name="skills" rows="6">.NET: C#, .NET Framework, .NET Core, WPF, ASP.NET MVC, ADO.NET, LINQ, Entity Framework basics
+Database/API: SQL Server, SQL, stored procedures, REST API integration, JSON, XML, Postman, data validation
+Frontend: HTML5, CSS3, JavaScript, Bootstrap, responsive portfolio UI
+AI/Data: Python, Machine Learning, AI/ML, Prompt Engineering, Data Analytics, model evaluation
+Tools/Practices: Visual Studio 2019/2022, SQL Server Management Studio, Git, GitHub, debugging, testing, Agile, production support</textarea>
+        </div>
+        <div class="form-row">
+          <label for="experience">Experience</label>
+          <textarea id="experience" name="experience" rows="12">Software Developer | D&G Info Services, Bengaluru | April 2025 - Present
+- Deployed at Bharat Electronics Limited, contributing to Locomotive Kavach, IPMS Submarine, and Steering Console systems.
+- Developed C# WPF modules for real-time monitoring, alarms, equipment health, sensor values, signal status, and control-room visualization.
+- Integrated SQL Server data, REST-style service flows, ADO.NET logic, and hardware communication inputs.
+- Built operator-focused UI screens for propulsion parameters, equipment status, system health, and alarm visualization.
+- Debugged production issues by validating database records, application flows, edge cases, and real-time data behavior.
+- Coordinated with senior engineers to improve dashboard reliability, screen usability, and data synchronization.
+
+Junior Software Engineer | Sigmoss System Private Limited, Bengaluru | Aug 2024 - April 2025
+- Enhanced Agave POS modules using .NET C#, SQL Server, ADO.NET, API integration, and Visual Studio.
+- Improved support turnaround by 25% through SQL validation, debugging, and reusable troubleshooting steps.
+- Resolved client issues by analyzing logs, debugging code, validating database records, and testing fixes before deployment.
+- Maintained billing, order, modifier, and integration modules for smoother client operations and user experience.</textarea>
+        </div>
+        <div class="form-row">
+          <label for="projects">Projects</label>
+          <textarea id="projects" name="projects" rows="13">IPMS Submarine & Steering Console | WPF, .NET C#, SQL Server, ADO.NET, Hardware Communication
+- Designed real-time monitoring panels for sensor values, propulsion parameters, alarms, equipment status, and system health.
+- Worked on hardware data acquisition screens, operator UI flows, backend synchronization, error handling, and reliable control interfaces.
+
+Locomotive Kavach System | WPF, .NET C#, SQL Server
+- Built railway safety dashboards for live locomotive status, signal tracking, and data synchronization.
+- Supported collision avoidance alert visualization, status monitoring, and control-system communication screens.
+
+CRM System | ASP.NET MVC, C#, REST APIs, SQL Server, Bootstrap
+- Designed modules for contact management, lead tracking, sales workflow, communication logs, API exchange, and role-based access.
+
+Modifier Mapping Tool | WPF, .NET C#, SQL Server
+- Built dynamic dropdown filtering, SQL synchronization, real-time updates, and data validation to reduce manual entry issues.
+
+Phishing URL Detection | Python, Machine Learning, AI/ML
+- Created an ML classifier using feature extraction, model comparison, precision, recall, and confusion-matrix analysis.</textarea>
+        </div>
+        <div class="form-row">
+          <label for="education">Education, Courses, Languages</label>
+          <textarea id="education" name="education" rows="6">Bachelor of Engineering in Computer Science
+Don Bosco Institute of Technology, Bengaluru
+7.7 CGPA | July 2024
+
+Courses: Java Full Stack Development, Data Analytics, ASP.NET MVC and C# Application Development, SQL Server Database Development, Python for Machine Learning, Prompt Engineering and Generative AI Fundamentals, REST API Integration
+Languages: English, Kannada, Telugu, Hindi</textarea>
+        </div>
+        <div class="editor-actions">
+          <button class="btn btn-primary" type="button" id="saveBtn">Save Preview</button>
+          <button class="btn btn-outline-dark" type="button" id="downloadBtn">Download Text</button>
+          <button class="btn btn-outline-dark" type="button" id="printBtn">Open Resume</button>
+          <a class="btn btn-outline-dark" href="index.html">Back</a>
+        </div>
+      </form>
+      <article class="resume-preview" id="resumePreview" aria-live="polite"></article>
+    </section>
+  </main>
+
+  <script>
+    const fields = ["name", "title", "email", "phone", "linkedin", "github", "summary", "skills", "experience", "projects", "education"];
+    const form = document.getElementById("resumeForm");
+    const preview = document.getElementById("resumePreview");
+    const storageKey = "prajwal-resume-editor";
+    function getData() { return Object.fromEntries(fields.map((id) => [id, document.getElementById(id).value.trim()])); }
+    function setData(data) { fields.forEach((id) => { if (data[id]) document.getElementById(id).value = data[id]; }); }
+    function escapeHtml(value) { return value.replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#039;" }[char])); }
+    function lines(value) { return escapeHtml(value).split("\n").filter(Boolean).map((line) => `<p>${line}</p>`).join(""); }
+    function render() {
+      const data = getData();
+      preview.innerHTML = `<div class="preview-header"><h2>${escapeHtml(data.name)}</h2><p>${escapeHtml(data.title)}</p><span>${escapeHtml(data.email)} | ${escapeHtml(data.phone)}</span><span>${escapeHtml(data.linkedin)} | ${escapeHtml(data.github)}</span></div><section><h3>Professional Summary</h3>${lines(data.summary)}</section><section><h3>Technical Skills</h3>${lines(data.skills)}</section><section><h3>Professional Experience</h3>${lines(data.experience)}</section><section><h3>Projects</h3>${lines(data.projects)}</section><section><h3>Education and Additional Details</h3>${lines(data.education)}</section>`;
+      return data;
+    }
+    function resumeText(data) { return `${data.name}\n${data.title}\n${data.email} | ${data.phone}\n${data.linkedin} | ${data.github}\n\nPROFESSIONAL SUMMARY\n${data.summary}\n\nTECHNICAL SKILLS\n${data.skills}\n\nPROFESSIONAL EXPERIENCE\n${data.experience}\n\nPROJECTS\n${data.projects}\n\nEDUCATION AND ADDITIONAL DETAILS\n${data.education}\n`; }
+    form.addEventListener("input", render);
+    document.getElementById("saveBtn").addEventListener("click", () => { localStorage.setItem(storageKey, JSON.stringify(render())); alert("Resume preview saved in this browser."); });
+    document.getElementById("downloadBtn").addEventListener("click", () => { const data = render(); const blob = new Blob([resumeText(data)], { type: "text/plain" }); const link = document.createElement("a"); link.href = URL.createObjectURL(blob); link.download = "Prajwal_S_Resume.txt"; link.click(); URL.revokeObjectURL(link.href); });
+    document.getElementById("printBtn").addEventListener("click", () => { localStorage.setItem(storageKey, JSON.stringify(render())); window.open("resume.html", "_blank"); });
+    const saved = localStorage.getItem(storageKey);
+    if (saved) setData(JSON.parse(saved));
+    render();
+  </script>
+</body>
+</html>

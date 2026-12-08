@@ -1,0 +1,177 @@
+{
+  "name": "Prajwal S",
+  "title": ".NET Developer | C# | WPF | Simulator Software",
+  "location": "Bengaluru, India",
+  "phone": "+91 9108056135",
+  "email": "prajwalhar2@gmail.com",
+  "gitHub": "https://github.com/Prajwal-S02",
+  "linkedIn": "https://www.linkedin.com/in/prajwal-s-672b11206",
+  "introduction": ".NET Developer with 2 years of experience working on C#, WPF/MVVM, ASP.NET MVC, SQL Server, ADO.NET, and REST API applications. At BEL, contributed to defense simulator and railway safety software by developing operator screens for sensor data, alarms, equipment status, propulsion parameters, and signal information. Comfortable with debugging, data validation, hardware communication inputs, testing, and production support.",
+  "highlights": [
+    "Contributed to C# WPF/MVVM modules for IPMS Submarine, Steering Console, and Locomotive Kavach systems at BEL.",
+    "Developed operator screens for real-time sensor values, alarms, propulsion parameters, equipment health, and railway signals.",
+    "Supported Agave POS modules through C# debugging, SQL Server data validation, ADO.NET, API integration, and client issue resolution.",
+    "Built ASP.NET MVC and WPF projects to strengthen end-to-end application development skills.",
+    "Worked on CCTV live monitoring, recording, replay, and report-generation workflows for operational visibility and event review."
+  ],
+  "skills": {
+    "programming": [
+      ".NET Framework",
+      ".NET Core",
+      "C#",
+      "WPF",
+      "MVVM",
+      "ASP.NET MVC",
+      "ADO.NET",
+      "SQL",
+      "SQL Server",
+      "REST API",
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "Bootstrap",
+      "LINQ",
+      "JSON",
+      "XML",
+      "Python",
+      "Machine Learning"
+    ],
+    "tools": [
+      "Visual Studio",
+      "SQL Server Management Studio",
+      "Git",
+      "GitHub",
+      "Postman",
+      "Jupyter Notebook"
+    ],
+    "other": [
+      "Simulator Application UI",
+      "HMI / Operator Interfaces",
+      "Real-time Monitoring",
+      "Hardware Communication",
+      "Hardware-Software Integration",
+      "Data Acquisition Screens",
+      "Software Testing",
+      "Debugging",
+      "API Integration",
+      "Data Validation",
+      "Agile Collaboration",
+      "Client Support",
+      "Requirement Analysis",
+      "Production Support",
+      "CCTV Monitoring Workflows",
+      "Recording and Replay",
+      "Report Generation"
+    ]
+  },
+  "experience": [
+    {
+      "role": "Software Developer",
+      "company": "D&G Info Services",
+      "location": "Bengaluru",
+      "period": "April 2025 - Present",
+      "responsibilities": [
+        "Working as a .NET Developer at Bharat Electronics Limited (BEL) through D&G Info Services.",
+        "Contributing to C# WPF/MVVM modules for Locomotive Kavach, IPMS Submarine, and Steering Console simulator and monitoring systems.",
+        "Developing operator screens for alarms, propulsion parameters, equipment health, sensor values, signal status, and control-room visualization.",
+        "Integrating SQL Server data, ADO.NET logic, and hardware communication inputs used by monitoring dashboards.",
+        "Debugging application issues, validating edge cases and data behavior, and coordinating fixes with senior engineers."
+      ]
+    },
+    {
+      "role": "Junior Software Engineer",
+      "company": "Sigmoss System Private Limited",
+      "location": "Bengaluru",
+      "period": "Aug 2024 - April 2025",
+      "responsibilities": [
+        "Supported and enhanced Agave POS modules using C#, SQL Server, ADO.NET, API integration, and Visual Studio.",
+        "Investigated client issues by reviewing logs, debugging code, and validating related database records.",
+        "Tested fixes before release and documented repeatable troubleshooting and data-validation steps.",
+        "Maintained billing, order, modifier, and integration workflows used in day-to-day client operations."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "IPMS Submarine & Steering Console",
+      "technologies": "WPF, .NET C#, SQL Server",
+      "description": "Contributed to BEL defense simulator software by developing WPF/MVVM operator interfaces for IPMS Submarine and Steering Console modules. Presented sensor values, propulsion data, alarms, equipment status, and system health; supported data acquisition, synchronization, and error handling."
+    },
+    {
+      "name": "Locomotive Kavach System",
+      "technologies": "C#, WPF, MVVM, SQL Server, Real-time Monitoring",
+      "description": "Contributed to WPF railway safety monitoring screens for locomotive status, alerts, signal information, and data synchronization. Focused on presenting operational states clearly for the user."
+    },
+    {
+      "name": "CareerPath Leave Management",
+      "technologies": "ASP.NET Core, C#, REST API, MySQL, ADO.NET",
+      "description": "Built a people operations app with employee records, attendance, work logs, and leave requests. Implemented manager approval and rejection workflows with an in-memory demo and a MySQL repository option."
+    },
+    {
+      "name": "Dynamic Portfolio & Resume Management Website",
+      "technologies": "Angular, TypeScript, ASP.NET Core, C#, REST API",
+      "description": "Built a responsive portfolio with editable profile data, a REST API, and downloadable PDF resumes tailored to a pasted job description."
+    },
+    {
+      "name": "CRM System",
+      "technologies": "ASP.NET MVC, C#, REST APIs, SQL Server, Bootstrap",
+      "description": "Built ASP.NET MVC modules for contact and lead management, sales tracking, communication logs, REST API data exchange, and role-based access."
+    },
+    {
+      "name": "Phishing URL Detection",
+      "technologies": "Python, Machine Learning, Random Forest, Decision Tree, SVM, AI/ML",
+      "description": "Developed a Python machine-learning project to classify phishing URLs using feature extraction and compared Random Forest, Decision Tree, and SVM results with standard evaluation metrics."
+    },
+    {
+      "name": "Modifier Mapping Tool",
+      "technologies": "WPF, .NET C#, SQL Server, Dynamic Dropdowns",
+      "description": "Built a WPF data-management utility with dynamic dropdown filtering, SQL Server synchronization, and validation to simplify modifier mapping."
+    },
+    {
+      "name": "CCTV Monitoring, Recording & Replay",
+      "technologies": "CCTV workflows, Live monitoring, Recording, Replay, Report generation",
+      "description": "Worked on CCTV live monitoring, recording, replay, and report-generation workflows. These capabilities support observing current activity, reviewing recorded events, and preparing operational summaries for follow-up. Detailed implementation and customer-specific information can be discussed at an appropriate level."
+    }
+  ],
+  "education": [
+    {
+      "course": "Bachelor of Engineering in Computer Science",
+      "institute": "Don Bosco Institute of Technology, Bengaluru",
+      "result": "7.7 CGPA",
+      "completed": "July 2024"
+    },
+    {
+      "course": "Pre-University Education",
+      "institute": "Sri Lakshmi PU College, Bengaluru",
+      "result": "77.12%",
+      "completed": "March 2020"
+    },
+    {
+      "course": "High School",
+      "institute": "Blue Bell Public High School, Bengaluru",
+      "result": "78.5%",
+      "completed": "April 2018"
+    }
+  ],
+  "certifications": [
+    "Java Full Stack Development",
+    "Data Analytics",
+    "ASP.NET MVC and C# Application Development",
+    "SQL Server Database Development",
+    "Python for Machine Learning",
+    "Prompt Engineering and Generative AI Fundamentals",
+    "REST API Integration"
+  ],
+  "achievements": [
+    "Contributed WPF/MVVM operator screens to BEL defense simulator and railway safety software.",
+    "Supported production POS issues through structured debugging, SQL data validation, and regression testing.",
+    "Built an ASP.NET MVC portfolio with editable profile data and downloadable ATS resume generation.",
+    "Completed hands-on projects across WPF, ASP.NET MVC, SQL Server, REST APIs, and Python machine learning."
+  ],
+  "languages": [
+    "English",
+    "Kannada",
+    "Telugu",
+    "Hindi"
+  ]
+}

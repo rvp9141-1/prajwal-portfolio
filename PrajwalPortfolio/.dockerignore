@@ -1,0 +1,9 @@
+bin/
+obj/
+.vs/
+*.user
+*.pdf
+*.log
+ClientApp/node_modules/
+ClientApp/.angular/
+wwwroot/portfolio/

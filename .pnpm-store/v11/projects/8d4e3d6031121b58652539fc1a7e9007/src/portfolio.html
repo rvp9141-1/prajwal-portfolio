@@ -1,0 +1,128 @@
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+  <header class="topbar">
+    <a class="brand" href="#home" (click)="activeSection.set('home')"><span class="brand-icon" aria-hidden="true">&lt;/&gt;</span> Prajwal<span class="accent">.dev</span></a>
+    <nav aria-label="Main navigation">
+      @for (link of navigation; track link.id) {
+        <a [href]="'#' + link.id" [class.current]="activeSection() === link.id" (click)="activeSection.set(link.id)">{{ link.text }}</a>
+      }
+    </nav>
+    <a class="button outline header-cta" href="#contact" (click)="activeSection.set('contact')">Let’s talk <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <!-- Angular renders the portfolio after ASP.NET Core returns the profile. -->
+  @if (profile(); as p) {
+    <main id="main">
+      <section class="hero panel" id="home" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="indicator"></span>{{ p.location }}</p>
+          <h1 id="hero-title"><span class="greeting">Hi, I’m</span><span class="hero-name">{{ p.name }}</span></h1>
+          <p class="role">{{ p.title.split(' | ')[0] }}</p>
+          <p class="intro">{{ p.introduction.split(' At ')[0] }}</p>
+          <div class="actions">
+            <a class="button primary" href="#projects" (click)="activeSection.set('projects')">View my work <span aria-hidden="true">↗</span></a>
+            <a class="button outline" href="/Resume/Pdf">Download CV <span aria-hidden="true">↓</span></a>
+          </div>
+          <a class="scroll-link" href="#skills" (click)="activeSection.set('skills')"><span aria-hidden="true">↓</span> Explore portfolio</a>
+        </div>
+        <figure class="portrait">
+          <img src="/portfolio/prajwal-professional-portrait.png" width="1448" height="1086" [alt]="'Portrait of ' + p.name" fetchpriority="high">
+        </figure>
+        <aside class="hero-side" aria-label="Portfolio overview">
+          <div class="stats">
+            <div><span class="stat-icon" aria-hidden="true">▧</span><p><strong>{{ p.projects.length }}</strong> Projects</p></div>
+            <div><span class="stat-icon" aria-hidden="true">◇</span><p><strong>{{ p.experience.length }}</strong> Professional roles</p></div>
+            <div><span class="stat-icon" aria-hidden="true">◎</span><p><strong>{{ p.certifications.length }}</strong> Certifications</p></div>
+          </div>
+          <div class="social">
+            @if (p.gitHub) { <a [href]="p.gitHub" target="_blank" rel="noopener noreferrer">GitHub ↗</a> }
+            @if (p.linkedIn) { <a [href]="p.linkedIn" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a> }
+          </div>
+          <div class="terminal" aria-hidden="true">
+            <div class="terminal-top"><i></i><i></i><i></i><span>portfolio.cs</span></div>
+            <div class="terminal-code"><span>var</span> developer = <b>new</b><br>&#123;<br>&nbsp; Stack = <em>".NET"</em>,<br>&nbsp; Focus = <em>"Software"</em><br>&#125;;</div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="section panel" id="skills" aria-labelledby="skills-title">
+        <div class="section-head">
+          <div><p class="eyebrow">◇ Technical toolkit</p><h2 id="skills-title">Skills &amp; Technologies</h2></div>
+          <button class="text-button" type="button" (click)="showSkills.set(!showSkills())" [attr.aria-expanded]="showSkills()">{{ showSkills() ? 'Show less' : 'View all skills' }} <span aria-hidden="true">{{ showSkills() ? '−' : '↗' }}</span></button>
+        </div>
+        <div class="skills-grid">
+          @for (skill of skills(); track skill.name) {
+            <article class="skill tile"><span class="skill-mark" [style.color]="skill.color" aria-hidden="true">{{ skill.mark }}</span><h3>{{ skill.name }}</h3><p>{{ skill.area }}</p></article>
+          }
+        </div>
+        @if (showSkills()) {
+          <div class="skill-groups">
+            <div><h3>Programming</h3><p>{{ p.skills.programming.join(' · ') }}</p></div>
+            <div><h3>Tools</h3><p>{{ p.skills.tools.join(' · ') }}</p></div>
+            <div><h3>Engineering</h3><p>{{ p.skills.other.join(' · ') }}</p></div>
+          </div>
+        }
+      </section>
+
+      <section class="section panel" id="projects" aria-labelledby="projects-title">
+        <div class="section-head">
+          <div><p class="eyebrow">▧ Featured work</p><h2 id="projects-title">Selected Projects</h2></div>
+          @if (p.projects.length > 4) {
+            <button class="text-button" type="button" (click)="showProjects.set(!showProjects())" [attr.aria-expanded]="showProjects()">{{ showProjects() ? 'Show featured projects' : 'View all projects' }} <span aria-hidden="true">↗</span></button>
+          }
+        </div>
+        <div class="projects-grid">
+          @for (project of projects(); track project; let index = $index) {
+            <article class="project tile">
+              <!-- An abstract illustration, since the profile does not include project screenshots. -->
+              <div class="project-art" [class]="'project-art art-' + index % 4" aria-hidden="true">
+                <div class="art-window"><div class="art-bar"><i></i><i></i><i></i></div><div class="art-body"><span></span><div><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div></div></div>
+              </div>
+              <div class="project-copy">
+                <h3>{{ project.name }}</h3>
+                <p class="tags">{{ project.technologies }}</p>
+                <button class="text-button" type="button" (click)="toggleProject(project)" [attr.aria-expanded]="expandedProject() === project">{{ expandedProject() === project ? 'Hide details' : 'Project details' }} <span aria-hidden="true">{{ expandedProject() === project ? '−' : '↗' }}</span></button>
+                @if (expandedProject() === project) { <p class="project-description">{{ project.description }}</p> }
+              </div>
+            </article>
+          }
+        </div>
+      </section>
+
+      <section class="section panel" id="about" aria-labelledby="about-title">
+        <div class="section-head"><div><p class="eyebrow">◎ Background</p><h2 id="about-title">About &amp; Experience</h2></div><a class="text-button" href="/engineering.html">Engineering case study ↗</a></div>
+        <p class="about-intro">{{ p.introduction }}</p>
+        <div class="experience-grid">
+          @for (job of p.experience; track job) {
+            <details class="tile"><summary><span>{{ job.role }}</span><small>{{ job.company }} · {{ job.period }}</small></summary>
+              <ul>@for (item of job.responsibilities; track $index) {
+                <li>@if (item.includes('Bharat Electronics Limited (BEL)')) {
+                  {{ item.split('Bharat Electronics Limited (BEL)')[0] }}<strong class="accent">Bharat Electronics Limited (BEL)</strong>{{ item.split('Bharat Electronics Limited (BEL)')[1] }}
+                } @else { {{ item }} }</li>
+              }</ul>
+            </details>
+          }
+          <details class="tile"><summary><span>Education &amp; certifications</span><small>Qualifications and training</small></summary><ul>
+            @for (item of p.education; track item) { <li>{{ item.course }} · {{ item.institute }} · {{ item.completed }}</li> }
+            @for (item of p.certifications; track $index) { <li>{{ item }}</li> }
+          </ul></details>
+          <details class="tile"><summary><span>Highlights &amp; languages</span><small>Selected contributions</small></summary><ul>
+            @for (item of p.highlights; track $index) { <li>{{ item }}</li> }
+            @for (item of p.achievements; track $index) { <li>{{ item }}</li> }
+          </ul><p>{{ p.languages.join(' · ') }}</p></details>
+        </div>
+      </section>
+
+      <section class="contact panel" id="contact" aria-labelledby="contact-title">
+        <div><p>Let’s build something</p><h2 id="contact-title">Get in touch</h2></div>
+        <a class="email" [href]="'mailto:' + p.email">{{ p.email }}</a>
+        <a class="button outline" [href]="'mailto:' + p.email">Send an email <span aria-hidden="true">↗</span></a>
+      </section>
+    </main>
+    <footer><span>© {{ year }} {{ p.name }}</span><div>@if (p.canEdit) { <a class="private-edit" href="/Resume/Edit" aria-label="Edit résumé" title="Edit résumé">✎</a> } <a href="#home" (click)="activeSection.set('home')">↑ Back to top</a></div></footer>
+  } @else if (failed()) {
+    <main id="main" class="loading" role="alert">The portfolio couldn’t load. <button class="text-button" type="button" (click)="load()">Try again</button></main>
+  } @else {
+    <main id="main" class="loading" role="status">Loading portfolio…</main>
+  }
+</div>

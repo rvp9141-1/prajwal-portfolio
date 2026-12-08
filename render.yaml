@@ -1,0 +1,21 @@
+# Review the paid plan in Render before applying. This file creates nothing locally.
+services:
+  - type: web
+    name: prajwal-portfolio
+    runtime: docker
+    plan: 0.5c-512mb
+    dockerfilePath: ./PrajwalPortfolio/Dockerfile
+    dockerContext: ./PrajwalPortfolio
+    healthCheckPath: /health
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
+      - key: ASPNETCORE_URLS
+        value: http://+:8080
+      - key: Hosting__HttpsRedirect
+        value: "false"
+      - key: Portfolio__PublicUrl
+        sync: false
+      - key: AllowedHosts
+        sync: false

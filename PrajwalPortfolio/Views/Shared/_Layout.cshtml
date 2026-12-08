@@ -1,0 +1,66 @@
+@using Microsoft.Extensions.Hosting
+@inject Microsoft.AspNetCore.Hosting.IWebHostEnvironment HostEnvironment
+@inject PrajwalPortfolio.Services.PublicSite PublicSite
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Prajwal S — .NET developer building reliable real-time applications, APIs, and operator-first interfaces." />
+    <meta name="theme-color" content="#030a11" />
+    <title>@ViewData["Title"]</title>
+    @if (PublicSite.Url != null && Context.Request.Path == "/")
+    {
+        <link rel="canonical" href="@(PublicSite.Url + "/")" />
+        <meta property="og:url" content="@(PublicSite.Url + "/")" />
+    }
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Prajwal S | .NET Developer" />
+    <meta property="og:description" content="C#, WPF/MVVM, real-time monitoring, recording, replay, and reporting experience." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@500;600;700;800&amp;display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="dark-theme" data-palette="portfolio">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="scroll-progress" aria-hidden="true"><span></span></div>
+
+    <!-- The header stays compact and exposes the primary recruiter journeys. -->
+    <header class="site-header" id="top">
+        <nav class="nav shell" aria-label="Primary navigation">
+            <a class="brand" asp-controller="Home" asp-action="Index" aria-label="Prajwal S home"><span>PS</span><strong>Prajwal.</strong></a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open navigation"><span class="nav-toggle-label">Menu</span><span class="nav-toggle-icon" aria-hidden="true"><i></i><i></i></span></button>
+            <div class="nav-menu" id="nav-menu">
+                <div class="nav-drawer-head"><span>Explore portfolio</span><button class="nav-close" type="button" aria-label="Close navigation">&times;</button></div>
+                <a href="/#about"><span>01</span>About</a>
+                <a href="/#about"><span>02</span>Experience</a>
+                <a href="/#projects"><span>03</span>Projects</a>
+                <a href="/#skills"><span>04</span>Skills</a>
+                <a href="/engineering.html"><span>05</span>Engineering details</a>
+                @if (HostEnvironment.IsDevelopment())
+                {
+                    <a asp-controller="Resume" asp-action="Edit" class="edit-link" aria-label="Edit résumé" title="Edit résumé">✎</a>
+                }
+                <a class="nav-cta" href="/#contact">Let’s talk <span>↗</span></a>
+            </div>
+        </nav>
+        <button class="nav-backdrop" type="button" aria-label="Close navigation" tabindex="-1"></button>
+    </header>
+
+    <main id="main">@RenderBody()</main>
+
+    <footer class="footer shell">
+        <a class="brand" href="#top"><span>PS</span><strong>Prajwal.</strong></a>
+        <p>Designed and built with ASP.NET Core · © @DateTime.Now.Year</p>
+        <a href="#top">Back to top ↑</a>
+    </footer>
+    <div class="toast" role="status" aria-live="polite">Email copied to clipboard</div>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
+
+
+
+

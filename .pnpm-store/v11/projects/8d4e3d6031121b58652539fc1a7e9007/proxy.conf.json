@@ -1,0 +1,11 @@
+{
+  "/api/**": {
+    "target": "http://127.0.0.1:5080"
+  },
+  "/Resume/**": {
+    "target": "http://127.0.0.1:5080"
+  },
+  "/engineering.html": {
+    "target": "http://127.0.0.1:5080"
+  }
+}
