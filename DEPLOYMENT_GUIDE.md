@@ -50,7 +50,7 @@ Deploy the portfolio as a read-only public application. Edit your profile locall
 - Static hosting: suitable for the separate docs folder, but it does not execute MVC controllers or server-side PDF generation.
 - VPS or dedicated media host: useful for CCTV streaming processes and protocols that a basic web-app service may not support.
 
-> The included Blueprint selects a paid web instance. Review current prices before creating it. Free services can sleep and have other limits; they are not a promise of continuous availability.
+> The included Blueprint selects Render's free web instance. It can sleep while idle, restart, and lose local filesystem changes. It is suitable for this read-only portfolio, but may not be continuously available.
 
 References: [1] Render Docker; [2] web services; [3] free-service limits; [4] Azure deployment.
 
@@ -124,7 +124,7 @@ Create the service after reviewing its plan. Wait for build and health checks. C
 
 ### Optional: the included Blueprint
 
-Instead of the manual form, create a Blueprint from the repository using render.yaml. It requests the public URL and allowed hosts. Use the same empty-URL/bootstrap approach if needed. Review its paid plan and choose the region before creation. Do not create both a Blueprint service and a duplicate manual service.
+Instead of the manual form, create a Blueprint from the repository using render.yaml. It requests the public URL and allowed hosts. Use the same empty-URL/bootstrap approach if needed. Confirm the free plan and choose the region before creation. Do not create both a Blueprint service and a duplicate manual service.
 
 References: [1] Docker; [2] web services; [6] Blueprint; [7] health checks.
 

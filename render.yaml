@@ -1,9 +1,9 @@
-# Review the paid plan in Render before applying. This file creates nothing locally.
+# Free hobby deployment. Render may spin the service down while idle.
 services:
   - type: web
     name: prajwal-portfolio
     runtime: docker
-    plan: 0.5c-512mb
+    plan: free
     dockerfilePath: ./PrajwalPortfolio/Dockerfile
     dockerContext: ./PrajwalPortfolio
     healthCheckPath: /health
